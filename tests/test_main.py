@@ -39,7 +39,7 @@ def patched_run(monkeypatch):
     return calls
 
 
-def test_source_ros_env_ok(patched_run):
+def test_task_source_ros(patched_run):
     """check ros env"""
     rc, out, _err = main.task_source_ros()
     assert rc == 0
@@ -47,7 +47,7 @@ def test_source_ros_env_ok(patched_run):
     assert any("source /opt/ros/jazzy/setup.bash" in c for c in patched_run)
 
 
-def test_pkg_create_cmd(patched_run):
+def test_task_pkg_create_cmd(patched_run):
     """check pkg create command"""
     rc, _out, _err = main.task_pkg_create_cmd()
     assert rc == 0
@@ -67,7 +67,7 @@ def test_pkg_create_cmd(patched_run):
     assert "D015 homework ROS2 workspace" in cmd
 
 
-def test_colcon_build_cmd(patched_run):
+def test_task_colcon_build_cmd(patched_run):
     """check colcon build command"""
     rc, _out, _err = main.task_colcon_build_cmd()
     assert rc == 0
@@ -77,7 +77,7 @@ def test_colcon_build_cmd(patched_run):
     assert "--symlink-install" in cmd
 
 
-def test_xhost_cmd(patched_run):
+def test_task_xhost_cmd(patched_run):
     """check xhost"""
     rc, _out, _err = main.task_xhost_cmd()
     assert rc == 0
@@ -85,7 +85,7 @@ def test_xhost_cmd(patched_run):
     assert cmd.strip().startswith("xhost +local:root")
 
 
-def test_docker_run_cmd():
+def test_task_docker_run_cmd():
     """check the docker command"""
     cmd = main.task_docker_run_cmd().strip()
     assert cmd.startswith("docker run -it --rm --name humble-gui")

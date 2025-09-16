@@ -1,6 +1,1 @@
-pytest
-setuptools
-wheel
-PyYAML
-lark
-pydocstyle
+pytest==7.2.2
